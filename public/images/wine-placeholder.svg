@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Wine placeholder">
+  <rect width="120" height="120" rx="60" fill="#F8F1EB"/>
+  <path d="M46 24h28l-4 18c8 4 12 14 12 24v8c0 6-4 10-10 10H48c-6 0-10-4-10-10v-8c0-10 4-20 12-24l-4-18z" fill="#9B011D" opacity="0.18"/>
+  <path d="M50 28h20l-3 14c7 3 10 12 10 21v7c0 4-3 7-7 7H50c-4 0-7-3-7-7v-7c0-9 3-18 10-21l-3-14z" fill="#9B011D"/>
+  <rect x="56" y="18" width="8" height="10" rx="2" fill="#9B011D"/>
+  <ellipse cx="60" cy="78" rx="14" ry="4" fill="#9B011D" opacity="0.25"/>
+</svg>

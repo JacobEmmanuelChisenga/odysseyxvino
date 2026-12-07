@@ -1,0 +1,405 @@
+@import '../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../app/Filament/**/*';
+@source '../../../resources/views/filament/**/*';
+
+/* Odyssey X Vino staff panels */
+.fi-simple-layout {
+    background:
+        radial-gradient(ellipse 70% 50% at 100% 0%, rgba(155, 1, 29, 0.08), transparent 55%),
+        radial-gradient(ellipse 60% 45% at 0% 100%, rgba(10, 10, 10, 0.04), transparent 50%),
+        linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+}
+
+.fi-simple-main {
+    border-radius: 1.5rem;
+    border: 1px solid #e6e6e6;
+    box-shadow: 0 16px 40px rgba(10, 10, 10, 0.06);
+}
+
+.fi-logo {
+    border-radius: 1rem;
+}
+
+.fi-staff-login-kicker {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9b011d;
+}
+
+.fi-staff-login-heading {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #0a0a0a;
+}
+
+.fi-simple-header {
+    gap: 1rem;
+}
+
+/* Staff panel shell */
+.fi-body {
+    background:
+        radial-gradient(ellipse 70% 50% at 100% 0%, rgba(155, 1, 29, 0.05), transparent 55%),
+        radial-gradient(ellipse 60% 45% at 0% 100%, rgba(10, 10, 10, 0.03), transparent 50%),
+        linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+}
+
+.fi-main-ctn {
+    background: transparent;
+}
+
+.fi-page {
+    gap: 1rem;
+}
+
+.fi-header {
+    border-radius: 1.25rem;
+    border: 1px solid #ececec;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 30px rgba(10, 10, 10, 0.04);
+    padding: 1rem 1.25rem;
+}
+
+.fi-breadcrumbs-item-label {
+    font-weight: 500;
+}
+
+.fi-staff-home-nav {
+    margin-bottom: 0.25rem;
+}
+
+.fi-staff-home-nav--login {
+    position: fixed;
+    top: 1.25rem;
+    left: 1.25rem;
+    z-index: 40;
+    margin-bottom: 0;
+}
+
+.fi-staff-home-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid #e6e6e6;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0a0a0a;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(10, 10, 10, 0.05);
+    transition: transform 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.fi-staff-home-nav-link:hover {
+    transform: translateY(-1px);
+    border-color: #9b011d;
+    color: #9b011d;
+    box-shadow: 0 12px 28px rgba(155, 1, 29, 0.1);
+}
+
+.fi-staff-home-nav-icon {
+    width: 1.05rem;
+    height: 1.05rem;
+    color: #9b011d;
+}
+
+.fi-section,
+.fi-wi-stats-overview-stat,
+.fi-ta-ctn {
+    border-radius: 1.15rem !important;
+}
+
+.fi-sidebar-nav {
+    gap: 0.15rem;
+}
+
+.fi-sidebar-item-btn {
+    border-radius: 0.85rem;
+}
+
+.fi-topbar {
+    border-bottom-color: #ececec;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+.fi-logo {
+    transition: opacity 150ms ease;
+}
+
+.fi-logo:hover {
+    opacity: 0.85;
+}
+
+.fi-wi-latest-orders .fi-odyssey-widget-shell {
+    border-radius: 1.25rem;
+    border: 1px solid #ececec;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 30px rgba(10, 10, 10, 0.04);
+    overflow: hidden;
+}
+
+.fi-odyssey-widget-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.fi-odyssey-widget-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0a0a0a;
+}
+
+.fi-odyssey-widget-subtitle {
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    color: #6b6b6b;
+}
+
+.fi-odyssey-widget-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    background: #9b011d;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.fi-odyssey-widget-action:hover {
+    background: #6e0114;
+    transform: translateY(-1px);
+}
+
+.fi-order-cards {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+.fi-order-card {
+    border: 1px solid #ececec;
+    border-radius: 1rem;
+    background: #fff;
+    overflow: hidden;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.fi-order-card:hover {
+    border-color: rgba(155, 1, 29, 0.25);
+    box-shadow: 0 10px 24px rgba(155, 1, 29, 0.08);
+}
+
+.fi-order-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem 1rem 0.75rem;
+    border-bottom: 1px solid #f4f4f4;
+}
+
+.fi-order-card-ident {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.fi-order-card-number {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #0a0a0a;
+    text-decoration: none;
+}
+
+a.fi-order-card-number:hover {
+    color: #9b011d;
+}
+
+.fi-order-card-time {
+    font-size: 0.8rem;
+    color: #6b6b6b;
+}
+
+.fi-order-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem;
+}
+
+.fi-order-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.fi-order-badge.is-success {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.fi-order-badge.is-warning {
+    background: #fffbeb;
+    color: #b45309;
+}
+
+.fi-order-badge.is-info {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.fi-order-badge.is-danger {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.fi-order-badge.is-muted {
+    background: #f4f4f5;
+    color: #52525b;
+}
+
+.fi-order-card-body {
+    display: grid;
+    gap: 0.9rem;
+    padding: 0.9rem 1rem;
+}
+
+@media (min-width: 768px) {
+    .fi-order-card-body {
+        grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
+        align-items: start;
+    }
+}
+
+.fi-order-card-grid {
+    display: grid;
+    gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .fi-order-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.fi-order-card-field--wide {
+    grid-column: 1 / -1;
+}
+
+.fi-order-card-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9b011d;
+}
+
+.fi-order-card-value {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #0a0a0a;
+}
+
+.fi-order-card-meta {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: #6b6b6b;
+}
+
+.fi-order-card-totals {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 0.85rem;
+    background: #fafafa;
+    border: 1px solid #f0f0f0;
+}
+
+.fi-order-total-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: #52525b;
+}
+
+.fi-order-total-line--grand {
+    margin-top: 0.2rem;
+    padding-top: 0.45rem;
+    border-top: 1px dashed #e4e4e7;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0a0a0a;
+}
+
+.fi-order-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #f4f4f4;
+    background: #fcfcfc;
+}
+
+.fi-order-card-footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.8rem;
+    font-size: 0.78rem;
+    color: #6b6b6b;
+}
+
+.fi-order-card-link {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #9b011d;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.fi-order-card-link:hover {
+    color: #6e0114;
+}
+
+.fi-order-cards-empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: #6b6b6b;
+}
+
+.fi-order-cards-empty p {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0a0a0a;
+}
