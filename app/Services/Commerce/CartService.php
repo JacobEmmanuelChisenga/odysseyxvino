@@ -6,11 +6,16 @@ use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\User;
 use App\Models\WineVariant;
+use App\Services\Dispatch\BranchInventoryService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class CartService
 {
+    public function __construct(
+        private readonly BranchInventoryService $inventory,
+    ) {}
+
     public function getOrCreateActiveCart(User $user): Cart
     {
         return Cart::query()->firstOrCreate(
@@ -109,9 +114,10 @@ class CartService
 
     private function assertStock(WineVariant $variant, int $quantity): void
     {
-        if ($quantity > (int) $variant->stock_quantity) {
+        $available = $this->inventory->totalAvailable($variant->id);
+        if ($quantity > $available) {
             throw ValidationException::withMessages([
-                'quantity' => ["Only {$variant->stock_quantity} units available in stock."],
+                'quantity' => ["Only {$available} units available in stock."],
             ]);
         }
     }

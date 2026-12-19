@@ -43,6 +43,7 @@ class OrderInfolist
                                 'refunded' => 'gray',
                                 default => 'gray',
                             }),
+                        TextEntry::make('warehouse.name')->label('Dispatch branch')->placeholder('—'),
                         TextEntry::make('user.name')->label('Customer'),
                         TextEntry::make('user.phone')->label('Phone')->copyable(),
                         TextEntry::make('created_at')->dateTime()->label('Placed at'),

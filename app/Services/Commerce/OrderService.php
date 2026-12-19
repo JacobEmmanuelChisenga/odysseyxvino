@@ -12,7 +12,7 @@ class OrderService
     public function listForUser(User $user, int $perPage = 15): LengthAwarePaginator
     {
         return Order::query()
-            ->with(['items.wineVariant.wine', 'payments', 'deliveries', 'deliveryZone', 'deliveryTimeSlot', 'address'])
+            ->with(['items.wineVariant.wine', 'payments', 'deliveries', 'warehouse', 'deliveryZone', 'deliveryTimeSlot', 'address'])
             ->where('user_id', $user->id)
             ->latest('id')
             ->paginate($perPage);
@@ -21,7 +21,7 @@ class OrderService
     public function findForUser(User $user, int $orderId): Order
     {
         return Order::query()
-            ->with(['items.wineVariant.wine', 'payments', 'deliveries.deliveryDriver.user', 'deliveryZone', 'deliveryTimeSlot', 'address'])
+            ->with(['items.wineVariant.wine', 'payments', 'deliveries.deliveryDriver.user', 'warehouse', 'deliveryZone', 'deliveryTimeSlot', 'address'])
             ->where('user_id', $user->id)
             ->whereKey($orderId)
             ->firstOrFail();

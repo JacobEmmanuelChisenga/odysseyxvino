@@ -13,11 +13,13 @@ use App\Models\User;
 use App\Models\Wine;
 use App\Models\WineVariant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\SeedsDispatchStock;
 use Tests\TestCase;
 
 class CustomerApiFlowTest extends TestCase
 {
     use RefreshDatabase;
+    use SeedsDispatchStock;
 
     public function test_customer_can_complete_commerce_and_engagement_flow(): void
     {
@@ -32,6 +34,7 @@ class CustomerApiFlowTest extends TestCase
             'areas' => ['Roma', 'Kabulonga'],
             'status' => true,
         ]);
+        $this->seedDispatchStock($variant, $zone, 10);
         $slot = \App\Models\DeliveryTimeSlot::query()->create([
             'label' => '14:00 – 16:00',
             'start_time' => '14:00:00',
@@ -70,6 +73,7 @@ class CustomerApiFlowTest extends TestCase
             'area' => 'Roma',
             'address_line' => '12 Twikatane Road',
             'is_default' => true,
+            ...$this->lusakaPin(),
         ])->assertCreated()
             ->json('address.id');
 

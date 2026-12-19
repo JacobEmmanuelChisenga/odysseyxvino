@@ -28,6 +28,7 @@ class User extends Authenticatable implements FilamentUser
         'pin_locked_until',
         'user_type',
         'role',
+        'warehouse_id',
         'status',
     ];
 
@@ -47,6 +48,7 @@ class User extends Authenticatable implements FilamentUser
             'deleted_at' => 'datetime',
             'failed_pin_attempts' => 'integer',
             'status' => 'boolean',
+            'warehouse_id' => 'integer',
         ];
     }
 
@@ -118,6 +120,11 @@ class User extends Authenticatable implements FilamentUser
     public function managedWarehouses()
     {
         return $this->hasMany(Warehouse::class, 'manager_id');
+    }
+
+    public function assignedWarehouse()
+    {
+        return $this->belongsTo(Warehouse::class, 'warehouse_id');
     }
 
     public function createdStockMovements()

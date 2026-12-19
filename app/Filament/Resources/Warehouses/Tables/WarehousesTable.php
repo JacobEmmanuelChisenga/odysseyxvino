@@ -19,7 +19,9 @@ class WarehousesTable
         return $table
             ->columns([
                 TextColumn::make('name')->searchable()->sortable()->weight('bold'),
-                TextColumn::make('location')->placeholder('—'),
+                TextColumn::make('code')->placeholder('—'),
+                TextColumn::make('city')->placeholder('—'),
+                IconColumn::make('delivers')->boolean(),
                 TextColumn::make('manager.name')->label('Manager')->placeholder('—'),
                 TextColumn::make('inventories_count')->counts('inventories')->label('SKUs')->badge(),
                 IconColumn::make('status')->label('Active')->boolean(),

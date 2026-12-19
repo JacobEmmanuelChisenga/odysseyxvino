@@ -11,6 +11,8 @@ use App\Filament\Resources\Inventories\Schemas\InventoryInfolist;
 use App\Filament\Resources\Inventories\Tables\InventoriesTable;
 use App\Filament\Concerns\ChecksStaffPermission;
 use App\Models\Inventory;
+use App\Services\Dispatch\BranchOrderService;
+use App\Support\AdminAccess;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -37,9 +39,16 @@ class InventoryResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()
+        $query = parent::getEloquentQuery()
             ->with(['warehouse', 'wineVariant.wine'])
             ->latest('id');
+
+        $user = AdminAccess::user();
+        if ($user) {
+            $query = app(BranchOrderService::class)->restrictWarehouseRole($query, $user);
+        }
+
+        return $query;
     }
 
     public static function form(Schema $schema): Schema

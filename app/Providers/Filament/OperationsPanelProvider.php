@@ -11,6 +11,7 @@ use App\Filament\Resources\Inventories\InventoryResource;
 use App\Filament\Resources\Menus\MenuResource;
 use App\Filament\Resources\Orders\OrderResource;
 use App\Filament\Resources\Packages\PackageResource;
+use App\Filament\Resources\StockTransfers\StockTransferResource;
 use App\Filament\Resources\Warehouses\WarehouseResource;
 use App\Filament\Widgets\DeliveryStatsOverview;
 use App\Filament\Widgets\LatestOrders;
@@ -39,6 +40,7 @@ class OperationsPanelProvider extends PanelProvider
             DeliveryZoneResource::class,
             InventoryResource::class,
             WarehouseResource::class,
+            StockTransferResource::class,
             PackageResource::class,
             ChefResource::class,
             MenuResource::class,

@@ -7,10 +7,13 @@ use App\Http\Controllers\Api\V1\Catalog\WishlistController;
 use App\Http\Controllers\Api\V1\Chat\ChatController;
 use App\Http\Controllers\Api\V1\Community\CommunityPostController;
 use App\Http\Controllers\Api\V1\Community\InboxController;
+use App\Http\Controllers\Api\V1\Commerce\BranchOrderController;
 use App\Http\Controllers\Api\V1\Commerce\CartController;
 use App\Http\Controllers\Api\V1\Commerce\CatalogExtrasController;
 use App\Http\Controllers\Api\V1\Commerce\CheckoutController;
+use App\Http\Controllers\Api\V1\Commerce\DeliveryEstimateController;
 use App\Http\Controllers\Api\V1\Commerce\OrderController;
+use App\Http\Controllers\Api\V1\Commerce\StockTransferController;
 use App\Http\Controllers\Api\V1\Customers\AddressController;
 use App\Http\Controllers\Api\V1\Customers\NotificationController;
 use App\Http\Controllers\Api\V1\Customers\ProfileController;
@@ -87,7 +90,24 @@ Route::prefix('v1')->group(function () {
         Route::delete('cart/items/{cartItem}', [CartController::class, 'destroyItem'])->whereNumber('cartItem');
         Route::delete('cart', [CartController::class, 'clear']);
 
+        Route::post('delivery/estimate', [DeliveryEstimateController::class, 'store']);
         Route::post('checkout', [CheckoutController::class, 'store']);
+
+        Route::get('branch/orders', [BranchOrderController::class, 'index']);
+        Route::get('branch/orders/{order}', [BranchOrderController::class, 'show'])->whereNumber('order');
+        Route::post('branch/orders/{order}/confirm', [BranchOrderController::class, 'confirm'])->whereNumber('order');
+        Route::post('branch/orders/{order}/process', [BranchOrderController::class, 'process'])->whereNumber('order');
+        Route::post('branch/orders/{order}/pack', [BranchOrderController::class, 'pack'])->whereNumber('order');
+        Route::post('branch/orders/{order}/dispatch', [BranchOrderController::class, 'dispatch'])->whereNumber('order');
+
+        Route::get('stock-transfers', [StockTransferController::class, 'index']);
+        Route::post('stock-transfers', [StockTransferController::class, 'store']);
+        Route::get('stock-transfers/{transfer}', [StockTransferController::class, 'show'])->whereNumber('transfer');
+        Route::post('stock-transfers/{transfer}/submit', [StockTransferController::class, 'submit'])->whereNumber('transfer');
+        Route::post('stock-transfers/{transfer}/approve', [StockTransferController::class, 'approve'])->whereNumber('transfer');
+        Route::post('stock-transfers/{transfer}/dispatch', [StockTransferController::class, 'dispatch'])->whereNumber('transfer');
+        Route::post('stock-transfers/{transfer}/receive', [StockTransferController::class, 'receive'])->whereNumber('transfer');
+        Route::post('stock-transfers/{transfer}/cancel', [StockTransferController::class, 'cancel'])->whereNumber('transfer');
 
         Route::get('orders', [OrderController::class, 'index']);
         Route::get('orders/{order}', [OrderController::class, 'show'])->whereNumber('order');

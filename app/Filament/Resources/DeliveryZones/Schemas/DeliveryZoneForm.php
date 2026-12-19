@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\DeliveryZones\Schemas;
 
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -20,6 +21,22 @@ class DeliveryZoneForm
                         ->required()
                         ->maxLength(120)
                         ->columnSpanFull(),
+                    Select::make('warehouse_id')
+                        ->label('Branch')
+                        ->relationship('warehouse', 'name')
+                        ->searchable()
+                        ->preload()
+                        ->helperText('Radius bands belong to one dispatch branch.'),
+                    TextInput::make('min_radius_km')
+                        ->label('Min radius (km)')
+                        ->numeric()
+                        ->minValue(0)
+                        ->default(0),
+                    TextInput::make('max_radius_km')
+                        ->label('Max radius (km)')
+                        ->numeric()
+                        ->minValue(0)
+                        ->helperText('Non-overlapping rings. The outer edge is exclusive.'),
                     TextInput::make('delivery_fee')
                         ->label('Delivery fee (ZMW)')
                         ->numeric()

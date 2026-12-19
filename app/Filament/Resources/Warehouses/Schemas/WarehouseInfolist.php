@@ -14,7 +14,15 @@ class WarehouseInfolist
         return $schema->components([
             Section::make()->columns(2)->schema([
                 TextEntry::make('name'),
-                TextEntry::make('location')->placeholder('—'),
+                TextEntry::make('code')->placeholder('—'),
+                TextEntry::make('city')->placeholder('—'),
+                TextEntry::make('address')->placeholder('—')->columnSpanFull(),
+                TextEntry::make('latitude')->placeholder('—'),
+                TextEntry::make('longitude')->placeholder('—'),
+                TextEntry::make('phone')->placeholder('—'),
+                TextEntry::make('opens_at')->placeholder('—'),
+                TextEntry::make('closes_at')->placeholder('—'),
+                IconEntry::make('delivers')->label('Delivers')->boolean(),
                 TextEntry::make('manager.name')->label('Manager')->placeholder('—'),
                 IconEntry::make('status')->label('Active')->boolean(),
             ]),

@@ -7,6 +7,7 @@ use App\Models\ExperienceBooking;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\User;
+use App\Services\Dispatch\BranchInventoryService;
 use App\Support\Currency;
 use App\Services\Payments\Lenco\MockLencoCollectionGateway;
 use Illuminate\Support\Facades\DB;
@@ -18,6 +19,7 @@ class PaymentCollectionService
 {
     public function __construct(
         private readonly CollectionGateway $gateway,
+        private readonly BranchInventoryService $inventory,
     ) {}
 
     public function requestCollection(array $data, ?User $user = null): Payment
@@ -257,16 +259,28 @@ class PaymentCollectionService
         ])->save();
 
         if ($payment->order_id && $status === 'successful') {
-            Order::query()->whereKey($payment->order_id)->update([
-                'payment_status' => 'paid',
-                'order_status' => 'confirmed',
-            ]);
+            DB::transaction(function () use ($payment) {
+                $order = Order::query()->whereKey($payment->order_id)->lockForUpdate()->first();
+                if (! $order) {
+                    return;
+                }
+                $this->inventory->commit($order);
+                $order->forceFill([
+                    'payment_status' => 'paid',
+                    'order_status' => $order->order_status === 'pending' ? 'confirmed' : $order->order_status,
+                ])->save();
+            });
         }
 
         if ($payment->order_id && $status === 'failed') {
-            Order::query()->whereKey($payment->order_id)->update([
-                'payment_status' => 'failed',
-            ]);
+            DB::transaction(function () use ($payment) {
+                $order = Order::query()->whereKey($payment->order_id)->lockForUpdate()->first();
+                if (! $order) {
+                    return;
+                }
+                $this->inventory->release($order);
+                $order->forceFill(['payment_status' => 'failed'])->save();
+            });
         }
 
         if ($payment->experience_booking_id && $status === 'successful') {

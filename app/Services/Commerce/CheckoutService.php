@@ -7,8 +7,9 @@ use App\Models\Delivery;
 use App\Models\DeliveryTimeSlot;
 use App\Models\Order;
 use App\Models\User;
-use App\Models\WineVariant;
 use App\Notifications\OrderPlacedNotification;
+use App\Services\Dispatch\BranchAllocationService;
+use App\Services\Dispatch\BranchInventoryService;
 use App\Services\Location\LocationService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +22,8 @@ class CheckoutService
         private readonly CartService $carts,
         private readonly PromotionService $promotions,
         private readonly LocationService $locations,
+        private readonly BranchAllocationService $allocation,
+        private readonly BranchInventoryService $inventory,
     ) {}
 
     public function checkout(User $user, array $data): Order
@@ -50,6 +53,7 @@ class CheckoutService
                 ]);
             }
 
+            $lines = [];
             foreach ($cart->items as $item) {
                 $variant = $item->wineVariant;
                 if (! $variant || ! $variant->status || ! $variant->wine?->status) {
@@ -57,11 +61,11 @@ class CheckoutService
                         'cart' => ['One or more items are no longer available.'],
                     ]);
                 }
-                if ($item->quantity > (int) $variant->stock_quantity) {
-                    throw ValidationException::withMessages([
-                        'cart' => ["Insufficient stock for {$variant->label}."],
-                    ]);
-                }
+                $lines[] = [
+                    'wine_variant_id' => (int) $item->wine_variant_id,
+                    'quantity' => (int) $item->quantity,
+                    'label' => $variant->label,
+                ];
             }
 
             $address = Address::query()
@@ -69,9 +73,33 @@ class CheckoutService
                 ->whereKey($data['address_id'])
                 ->firstOrFail();
 
+            if ($address->latitude === null || $address->longitude === null) {
+                throw ValidationException::withMessages([
+                    'address_id' => ['Set a map pin on this address so we can assign a dispatch branch.'],
+                ]);
+            }
+
+            $assigned = $this->allocation->findEligible(
+                (float) $address->latitude,
+                (float) $address->longitude,
+                $lines,
+            );
+
+            if (! $assigned) {
+                throw ValidationException::withMessages([
+                    'address_id' => ['We cannot deliver this order to that location. No branch can fulfil the full cart there.'],
+                ]);
+            }
+
             $location = $this->locations->resolveCheckoutLocation($address);
-            $zoneId = $location['delivery_zone_id'];
-            $deliveryFee = $location['delivery_fee'];
+            $zone = $assigned['zone'];
+            $zoneId = $zone->id;
+            $deliveryFee = (float) $zone->delivery_fee;
+            $location['delivery_zone_id'] = $zoneId;
+            $location['delivery_zone_name'] = $zone->name;
+            $location['delivery_fee'] = $deliveryFee;
+            $location['delivery_latitude'] = (float) $address->latitude;
+            $location['delivery_longitude'] = (float) $address->longitude;
             $timeSlot = $this->resolveDeliveryTimeSlot($data['delivery_time_slot_id'] ?? null);
             $deliveryDate = $data['delivery_date'] ?? null;
 
@@ -87,6 +115,7 @@ class CheckoutService
 
             $order = Order::query()->create([
                 'user_id' => $user->id,
+                'warehouse_id' => $assigned['warehouse']->id,
                 'order_number' => $this->generateOrderNumber(),
                 'idempotency_key' => $idempotencyKey ?: null,
                 'subtotal' => $subtotal,
@@ -96,6 +125,7 @@ class CheckoutService
                 'total_amount' => $total,
                 'payment_status' => 'pending',
                 'order_status' => 'pending',
+                'stock_state' => 'reserved',
                 'address_id' => $address->id,
                 'delivery_zone_id' => $zoneId,
                 'delivery_date' => $deliveryDate,
@@ -117,18 +147,9 @@ class CheckoutService
                     'unit_price' => $item->price,
                     'subtotal' => $lineSubtotal,
                 ]);
-
-                $updated = WineVariant::query()
-                    ->whereKey($item->wine_variant_id)
-                    ->where('stock_quantity', '>=', $item->quantity)
-                    ->decrement('stock_quantity', $item->quantity);
-
-                if ($updated === 0) {
-                    throw ValidationException::withMessages([
-                        'cart' => ["Insufficient stock for {$variant->label}."],
-                    ]);
-                }
             }
+
+            $this->inventory->reserve($assigned['warehouse'], $order, $lines);
 
             Delivery::query()->create([
                 'order_id' => $order->id,
@@ -146,6 +167,7 @@ class CheckoutService
                 'items.wineVariant.wine',
                 'payments',
                 'deliveries',
+                'warehouse',
                 'deliveryZone',
                 'deliveryTimeSlot',
                 'address',
@@ -167,6 +189,7 @@ class CheckoutService
                 'items.wineVariant.wine',
                 'payments',
                 'deliveries',
+                'warehouse',
                 'deliveryZone',
                 'deliveryTimeSlot',
                 'address',

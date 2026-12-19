@@ -19,6 +19,9 @@ class DeliveryZonesTable
         return $table
             ->columns([
                 TextColumn::make('name')->searchable()->sortable()->weight('bold'),
+                TextColumn::make('warehouse.name')->label('Branch')->placeholder('—'),
+                TextColumn::make('min_radius_km')->label('From km')->placeholder('—'),
+                TextColumn::make('max_radius_km')->label('To km')->placeholder('—'),
                 TextColumn::make('delivery_fee')->money('ZMW')->sortable(),
                 IconColumn::make('status')->label('Active')->boolean(),
                 TextColumn::make('updated_at')->since()->toggleable(isToggledHiddenByDefault: true),

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Schemas;
 
+use App\Models\Warehouse;
 use App\Support\AdminAccess;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -58,6 +59,12 @@ class UserForm
                             ->nullable()
                             ->visible(fn ($get): bool => $get('user_type') === 'staff' && AdminAccess::can('system.users'))
                             ->required(fn ($get): bool => $get('user_type') === 'staff' && AdminAccess::can('system.users')),
+                        Select::make('warehouse_id')
+                            ->label('Assigned warehouse')
+                            ->options(fn (): array => Warehouse::query()->orderBy('name')->pluck('name', 'id')->all())
+                            ->searchable()
+                            ->helperText('Warehouse staff only fulfil orders for this branch. A branch manager is also set on the warehouse record.')
+                            ->visible(fn ($get): bool => $get('user_type') === 'staff' && $get('role') === 'warehouse'),
                         Toggle::make('status')
                             ->label('Active')
                             ->default(true)

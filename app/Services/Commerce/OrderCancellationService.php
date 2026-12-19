@@ -4,7 +4,7 @@ namespace App\Services\Commerce;
 
 use App\Models\Order;
 use App\Models\User;
-use App\Models\WineVariant;
+use App\Services\Dispatch\BranchInventoryService;
 use App\Services\Payments\PaymentRefundService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -26,6 +26,7 @@ class OrderCancellationService
 
     public function __construct(
         private readonly PaymentRefundService $refunds,
+        private readonly BranchInventoryService $inventory,
     ) {}
 
     public function customerMayCancel(Order $order): bool
@@ -56,12 +57,10 @@ class OrderCancellationService
 
             $this->assertCustomerMayCancel($locked);
 
-            foreach ($locked->items as $item) {
-                if ($item->wine_variant_id) {
-                    WineVariant::query()
-                        ->whereKey($item->wine_variant_id)
-                        ->increment('stock_quantity', (int) $item->quantity);
-                }
+            if ($locked->stock_state === 'committed') {
+                $this->inventory->restoreCommitted($locked);
+            } else {
+                $this->inventory->release($locked);
             }
 
             $refundedPaid = false;

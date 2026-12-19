@@ -21,6 +21,7 @@ class UserInfolist
                         TextEntry::make('email')->placeholder('—'),
                         TextEntry::make('user_type')->badge(),
                         TextEntry::make('role')->placeholder('—')->badge(),
+                        TextEntry::make('assignedWarehouse.name')->label('Assigned warehouse')->placeholder('—'),
                         IconEntry::make('status')->label('Active')->boolean(),
                         TextEntry::make('pin_locked_until')
                             ->label('PIN locked until')

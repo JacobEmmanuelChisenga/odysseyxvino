@@ -14,6 +14,9 @@ class DeliveryZoneInfolist
         return $schema->components([
             Section::make()->columns(2)->schema([
                 TextEntry::make('name'),
+                TextEntry::make('warehouse.name')->label('Branch')->placeholder('—'),
+                TextEntry::make('min_radius_km')->label('Min km')->placeholder('—'),
+                TextEntry::make('max_radius_km')->label('Max km')->placeholder('—'),
                 TextEntry::make('delivery_fee')->money('ZMW'),
                 IconEntry::make('status')->label('Active')->boolean(),
             ]),

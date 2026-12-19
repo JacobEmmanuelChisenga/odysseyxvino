@@ -11,6 +11,8 @@ use App\Filament\Resources\DeliveryZones\Schemas\DeliveryZoneInfolist;
 use App\Filament\Resources\DeliveryZones\Tables\DeliveryZonesTable;
 use App\Filament\Concerns\ChecksStaffPermission;
 use App\Models\DeliveryZone;
+use App\Support\AdminAccess;
+use Illuminate\Database\Eloquent\Builder;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -35,6 +37,18 @@ class DeliveryZoneResource extends Resource
     protected static ?int $navigationSort = 2;
 
     protected static ?string $navigationLabel = 'Delivery zones';
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery()->with('warehouse');
+        $user = AdminAccess::user();
+
+        if ($user && ! AdminAccess::isAdmin($user) && $user->role === 'warehouse') {
+            $query->whereHas('warehouse', fn (Builder $warehouses) => $warehouses->where('manager_id', $user->id));
+        }
+
+        return $query;
+    }
 
     public static function form(Schema $schema): Schema
     {

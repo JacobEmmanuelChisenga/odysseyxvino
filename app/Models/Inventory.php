@@ -10,7 +10,24 @@ class Inventory extends Model
         'warehouse_id',
         'wine_variant_id',
         'quantity',
+        'quantity_reserved',
     ];
+
+    protected $casts = [
+        'quantity' => 'integer',
+        'quantity_reserved' => 'integer',
+    ];
+
+    protected static function booted(): void
+    {
+        $sync = function (Inventory $inventory): void {
+            app(\App\Services\Dispatch\BranchInventoryService::class)
+                ->syncVariant((int) $inventory->wine_variant_id);
+        };
+
+        static::saved($sync);
+        static::deleted($sync);
+    }
 
     public function warehouse()
     {

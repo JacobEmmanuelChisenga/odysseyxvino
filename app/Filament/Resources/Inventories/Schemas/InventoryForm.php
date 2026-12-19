@@ -32,10 +32,18 @@ class InventoryForm
                         ->preload()
                         ->required(),
                     TextInput::make('quantity')
+                        ->label('On hand')
                         ->numeric()
                         ->required()
                         ->minValue(0)
                         ->default(0),
+                    TextInput::make('quantity_reserved')
+                        ->label('Reserved')
+                        ->numeric()
+                        ->minValue(0)
+                        ->default(0)
+                        ->disabled()
+                        ->dehydrated(false),
                 ]),
         ]);
     }

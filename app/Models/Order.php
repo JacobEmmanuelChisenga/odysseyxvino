@@ -8,6 +8,7 @@ class Order extends Model
 {
     protected $fillable = [
         'user_id',
+        'warehouse_id',
         'order_number',
         'idempotency_key',
         'subtotal',
@@ -17,6 +18,7 @@ class Order extends Model
         'total_amount',
         'payment_status',
         'order_status',
+        'stock_state',
         'address_id',
         'delivery_zone_id',
         'delivery_date',
@@ -31,6 +33,7 @@ class Order extends Model
 
     protected $casts = [
         'user_id' => 'integer',
+        'warehouse_id' => 'integer',
         'address_id' => 'integer',
         'delivery_zone_id' => 'integer',
         'delivery_time_slot_id' => 'integer',
@@ -49,9 +52,19 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function warehouse()
+    {
+        return $this->belongsTo(Warehouse::class);
+    }
+
     public function items()
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function statusEvents()
+    {
+        return $this->hasMany(OrderStatusEvent::class)->latest('id');
     }
 
     public function payments()

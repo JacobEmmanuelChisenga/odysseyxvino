@@ -8,13 +8,25 @@ class Warehouse extends Model
 {
     protected $fillable = [
         'name',
+        'code',
         'location',
+        'city',
+        'address',
+        'latitude',
+        'longitude',
+        'phone',
+        'opens_at',
+        'closes_at',
+        'delivers',
         'manager_id',
         'status',
     ];
 
     protected $casts = [
         'status' => 'boolean',
+        'delivers' => 'boolean',
+        'latitude' => 'decimal:8',
+        'longitude' => 'decimal:8',
     ];
 
     public function manager()
@@ -30,5 +42,10 @@ class Warehouse extends Model
     public function stockMovements()
     {
         return $this->hasMany(StockMovement::class);
+    }
+
+    public function deliveryZones()
+    {
+        return $this->hasMany(DeliveryZone::class);
     }
 }

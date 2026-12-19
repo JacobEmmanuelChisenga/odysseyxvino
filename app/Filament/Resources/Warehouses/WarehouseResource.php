@@ -11,6 +11,8 @@ use App\Filament\Resources\Warehouses\Schemas\WarehouseInfolist;
 use App\Filament\Resources\Warehouses\Tables\WarehousesTable;
 use App\Filament\Concerns\ChecksStaffPermission;
 use App\Models\Warehouse;
+use App\Services\Dispatch\BranchOrderService;
+use App\Support\AdminAccess;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -37,7 +39,13 @@ class WarehouseResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with('manager');
+        $query = parent::getEloquentQuery()->with('manager');
+        $user = AdminAccess::user();
+        if ($user) {
+            $query = app(BranchOrderService::class)->restrictWarehouseRole($query, $user, 'id');
+        }
+
+        return $query;
     }
 
     public static function form(Schema $schema): Schema

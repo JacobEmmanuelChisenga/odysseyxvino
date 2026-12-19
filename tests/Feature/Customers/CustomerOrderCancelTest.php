@@ -12,11 +12,13 @@ use App\Models\User;
 use App\Models\Wine;
 use App\Models\WineVariant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\SeedsDispatchStock;
 use Tests\TestCase;
 
 class CustomerOrderCancelTest extends TestCase
 {
     use RefreshDatabase;
+    use SeedsDispatchStock;
 
     public function test_customer_can_cancel_unpaid_pending_order_and_restock(): void
     {
@@ -25,12 +27,13 @@ class CustomerOrderCancelTest extends TestCase
 
         $variant = $this->makeVariant(stock: 10, price: 150);
 
-        DeliveryZone::query()->create([
+        $zone = DeliveryZone::query()->create([
             'name' => 'Ndola',
             'delivery_fee' => 55,
             'areas' => ['Ndola'],
             'status' => true,
         ]);
+        $this->seedDispatchStock($variant, $zone, $variant->stock_quantity);
         $slot = DeliveryTimeSlot::query()->create([
             'label' => '14:00 – 16:00',
             'start_time' => '14:00:00',
@@ -45,6 +48,7 @@ class CustomerOrderCancelTest extends TestCase
             'city' => 'Ndola',
             'area' => 'Ndola',
             'address_line' => 'Plot 1',
+            ...$this->lusakaPin(),
             'is_default' => true,
         ])->assertCreated()
             ->json('address.id');
@@ -90,12 +94,13 @@ class CustomerOrderCancelTest extends TestCase
         $token = $user->createToken('mobile')->plainTextToken;
 
         $variant = $this->makeVariant(stock: 5, price: 100);
-        DeliveryZone::query()->create([
+        $zone = DeliveryZone::query()->create([
             'name' => 'Ndola',
             'delivery_fee' => 55,
             'areas' => ['Ndola'],
             'status' => true,
         ]);
+        $this->seedDispatchStock($variant, $zone, $variant->stock_quantity);
         $slot = DeliveryTimeSlot::query()->create([
             'label' => '14:00 – 16:00',
             'start_time' => '14:00:00',
@@ -110,6 +115,7 @@ class CustomerOrderCancelTest extends TestCase
             'city' => 'Ndola',
             'area' => 'Ndola',
             'address_line' => 'Plot 2',
+            ...$this->lusakaPin(),
         ])->json('address.id');
 
         $this->withToken($token)->postJson('/api/v1/cart/items', [
@@ -159,12 +165,13 @@ class CustomerOrderCancelTest extends TestCase
         $token = $user->createToken('mobile')->plainTextToken;
 
         $variant = $this->makeVariant(stock: 5, price: 100);
-        DeliveryZone::query()->create([
+        $zone = DeliveryZone::query()->create([
             'name' => 'Ndola',
             'delivery_fee' => 55,
             'areas' => ['Ndola'],
             'status' => true,
         ]);
+        $this->seedDispatchStock($variant, $zone, $variant->stock_quantity);
         $slot = DeliveryTimeSlot::query()->create([
             'label' => '14:00 – 16:00',
             'start_time' => '14:00:00',
@@ -179,6 +186,7 @@ class CustomerOrderCancelTest extends TestCase
             'city' => 'Ndola',
             'area' => 'Ndola',
             'address_line' => 'Plot 2',
+            ...$this->lusakaPin(),
         ])->json('address.id');
 
         $this->withToken($token)->postJson('/api/v1/cart/items', [
