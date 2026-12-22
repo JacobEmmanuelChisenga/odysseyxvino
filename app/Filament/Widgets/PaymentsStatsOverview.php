@@ -17,7 +17,7 @@ class PaymentsStatsOverview extends StatsOverviewWidget
 
     protected static bool $isLazy = false;
 
-    protected ?string $pollingInterval = null;
+    protected ?string $pollingInterval = '10s';
 
     protected ?string $heading = 'Payments overview';
 

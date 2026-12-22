@@ -7,7 +7,6 @@ use App\Models\Delivery;
 use App\Models\DeliveryTimeSlot;
 use App\Models\Order;
 use App\Models\User;
-use App\Notifications\OrderPlacedNotification;
 use App\Services\Dispatch\BranchAllocationService;
 use App\Services\Dispatch\BranchInventoryService;
 use App\Services\Location\LocationService;
@@ -172,8 +171,6 @@ class CheckoutService
                 'deliveryTimeSlot',
                 'address',
             ]);
-
-            $user->notify(new OrderPlacedNotification($order));
 
             return $order;
             });

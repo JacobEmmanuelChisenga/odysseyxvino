@@ -14,6 +14,7 @@ class DeliveriesTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->poll('10s')
             ->columns([
                 TextColumn::make('order.order_number')
                     ->label('Order')

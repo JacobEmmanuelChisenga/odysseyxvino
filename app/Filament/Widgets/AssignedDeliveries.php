@@ -29,6 +29,7 @@ class AssignedDeliveries extends TableWidget
     public function table(Table $table): Table
     {
         return $table
+            ->poll('10s')
             ->query(
                 MyDeliveryResource::getEloquentQuery()
                     ->whereIn('status', ['pending', 'assigned', 'picked_up', 'in_transit', 'out_for_delivery'])

@@ -1,4 +1,4 @@
-<x-filament-widgets::widget class="fi-wi-latest-orders">
+<x-filament-widgets::widget class="fi-wi-latest-orders" wire:poll.10s>
     <div class="fi-odyssey-widget-shell">
         <div class="fi-odyssey-widget-header">
             <div>

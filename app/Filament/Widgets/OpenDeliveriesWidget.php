@@ -28,6 +28,7 @@ class OpenDeliveriesWidget extends TableWidget
     public function table(Table $table): Table
     {
         return $table
+            ->poll('10s')
             ->query(
                 Delivery::query()
                     ->with(['order.user', 'deliveryDriver.user'])

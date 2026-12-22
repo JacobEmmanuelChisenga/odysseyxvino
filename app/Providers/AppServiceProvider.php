@@ -12,12 +12,14 @@ use App\Models\Delivery;
 use App\Models\DeliveryDriver;
 use App\Models\DeliveryZone;
 use App\Models\Inventory;
+use App\Models\Order;
 use App\Models\Payment;
 use App\Models\Promotion;
 use App\Models\Setting;
 use App\Models\User;
 use App\Models\Warehouse;
 use App\Observers\AuditableObserver;
+use App\Observers\OrderObserver;
 use App\Http\Responses\StaffLoginResponse;
 use App\Services\Payments\Lenco\LencoCollectionGateway;
 use App\Services\Payments\Lenco\MockLencoCollectionGateway;
@@ -75,6 +77,7 @@ class AppServiceProvider extends ServiceProvider
 
         User::observe(\App\Observers\StaffUserObserver::class);
         User::observe(\App\Observers\GuardsUserRoleObserver::class);
+        Order::observe(OrderObserver::class);
 
         Event::listen(ConversationMessageSent::class, NotifyInboxParticipants::class);
 

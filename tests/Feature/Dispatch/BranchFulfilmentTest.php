@@ -107,6 +107,23 @@ class BranchFulfilmentTest extends TestCase
             ->assertForbidden();
     }
 
+    public function test_branch_order_screens_poll_for_new_orders(): void
+    {
+        $manager = $this->staff('warehouse');
+        $warehouse = $this->warehouse('Ndola Warehouse', 'NDL', $manager);
+        $manager->forceFill(['warehouse_id' => $warehouse->id])->save();
+
+        $this->actingAs($manager)
+            ->get('/warehouse')
+            ->assertOk()
+            ->assertSee('wire:poll.10s', false);
+
+        $this->actingAs($manager)
+            ->get('/warehouse/branch-orders')
+            ->assertOk()
+            ->assertSee('wire:poll.10s', false);
+    }
+
     public function test_operations_can_fulfil_any_branch(): void
     {
         $customer = User::factory()->create();

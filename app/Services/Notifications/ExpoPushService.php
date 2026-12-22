@@ -24,6 +24,8 @@ class ExpoPushService
             'title' => $title,
             'body' => $body,
             'sound' => 'default',
+            'priority' => 'high',
+            'channelId' => 'default',
             'data' => $data,
         ], $tokens);
 
@@ -38,12 +40,44 @@ class ExpoPushService
                     'status' => $response->status(),
                     'body' => $response->body(),
                 ]);
+
+                return;
             }
+
+            $this->forgetUnregisteredTokens($tokens, $response->json('data'));
         } catch (\Throwable $e) {
             Log::warning('Expo push error', [
                 'user_id' => $userId,
                 'message' => $e->getMessage(),
             ]);
+        }
+    }
+
+    /**
+     * @param  list<string>  $tokens
+     */
+    private function forgetUnregisteredTokens(array $tokens, mixed $results): void
+    {
+        if (! is_array($results)) {
+            return;
+        }
+
+        foreach ($results as $index => $result) {
+            if (! is_array($result)) {
+                continue;
+            }
+
+            $error = $result['details']['error'] ?? null;
+            if (($result['status'] ?? null) !== 'error' || $error !== 'DeviceNotRegistered') {
+                continue;
+            }
+
+            $token = $tokens[$index] ?? null;
+            if (! is_string($token) || $token === '') {
+                continue;
+            }
+
+            DevicePushToken::query()->where('expo_push_token', $token)->delete();
         }
     }
 }

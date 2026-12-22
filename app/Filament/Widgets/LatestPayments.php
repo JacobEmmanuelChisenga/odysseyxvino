@@ -29,6 +29,7 @@ class LatestPayments extends TableWidget
     public function table(Table $table): Table
     {
         return $table
+            ->poll('10s')
             ->query(
                 Payment::query()
                     ->with(['user', 'order', 'experienceBooking'])

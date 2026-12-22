@@ -15,7 +15,7 @@ class BranchFulfilmentStats extends StatsOverviewWidget
 
     protected static bool $isLazy = false;
 
-    protected ?string $pollingInterval = null;
+    protected ?string $pollingInterval = '10s';
 
     public static function canView(): bool
     {

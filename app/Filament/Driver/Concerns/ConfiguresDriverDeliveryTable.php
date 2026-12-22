@@ -14,6 +14,7 @@ trait ConfiguresDriverDeliveryTable
     {
         return $table
             ->query($query)
+            ->poll('10s')
             ->columns([
                 TextColumn::make('order.order_number')
                     ->label('Order')

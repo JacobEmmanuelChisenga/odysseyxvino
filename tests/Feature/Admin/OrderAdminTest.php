@@ -28,7 +28,13 @@ class OrderAdminTest extends TestCase
         $this->actingAs($admin)
             ->get('/admin/orders')
             ->assertOk()
-            ->assertSee($order->order_number);
+            ->assertSee($order->order_number)
+            ->assertSee('wire:poll.10s', false);
+
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('wire:poll.10s', false);
 
         $this->actingAs($admin)
             ->get('/admin/orders/'.$order->id)

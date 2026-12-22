@@ -35,10 +35,11 @@ class PaymentRefundService
             ])->save();
 
             if ($payment->order_id) {
-                Order::query()->whereKey($payment->order_id)->update([
+                $order = Order::query()->whereKey($payment->order_id)->lockForUpdate()->first();
+                $order?->forceFill([
                     'payment_status' => 'refunded',
                     'order_status' => 'cancelled',
-                ]);
+                ])->save();
             }
 
             if ($payment->experience_booking_id) {
